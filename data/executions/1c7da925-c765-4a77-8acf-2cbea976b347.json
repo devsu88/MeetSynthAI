@@ -1,0 +1,41 @@
+{
+  "run_id": "1c7da925-c765-4a77-8acf-2cbea976b347",
+  "input_file": "/tmp/tmphockqk9u.mp3",
+  "input_type": "audio",
+  "transcript": "Good morning. Please take a seat. Why are you applying for this job? I'm looking for a job that fits my qualifications and a company I can grow with. Why should I hire you? What are your strengths? I work well with other people and I'm very ambitious. I'm also always looking for opportunities to learn and grow. Do you work well under pressure? Yes, I'm able to stay calm and focused. Where do you see yourself in the next five years? By then I would like to have improved my skills and become more independent in what I do. Do you have any questions for me, Mr. Acker? No, I think I have a good understanding of the job and I'm excited at the prospect of working within your team. Thanks for coming in today. We will call you soon with our decision. Thanks for considering me. Have a nice day.",
+  "cleaned_transcript": "",
+  "speakers": [
+    {
+      "name": "Unknown Speaker 1",
+      "role": "Candidate"
+    },
+    {
+      "name": "Mr. Acker",
+      "role": "Interviewer"
+    }
+  ],
+  "summary": {
+    "executive_summary": "The meeting was a job interview where the candidate discussed their qualifications, strengths, and future aspirations. The interviewer asked questions to assess the candidate's fit for the role and the company. The meeting concluded with the interviewer stating that they would contact the candidate with their decision soon.",
+    "key_discussion_points": [
+      "Candidate's qualifications and fit for the job.",
+      "Candidate's strengths and ability to work under pressure.",
+      "Candidate's future aspirations and career goals.",
+      "Interviewer's plan to communicate the hiring decision."
+    ]
+  },
+  "action_items": [],
+  "decisions": [
+    {
+      "decision": "The interviewer will contact the candidate soon with the hiring decision.",
+      "context": "The interview concluded with the interviewer stating they would follow up with the candidate."
+    }
+  ],
+  "open_questions": [],
+  "markdown_report": "# Meeting Report\n\n## Executive Summary\nThe meeting was a job interview where the candidate discussed their qualifications, strengths, and future aspirations. The interviewer asked questions to assess the candidate's fit for the role and the company. The meeting concluded with the interviewer stating that they would contact the candidate with their decision soon.\n\n## Key Discussion Points\n- Candidate's qualifications and fit for the job.\n- Candidate's strengths and ability to work under pressure.\n- Candidate's future aspirations and career goals.\n- Interviewer's plan to communicate the hiring decision.\n\n## Participants\n- **Unknown Speaker 1** (Candidate)\n- **Mr. Acker** (Interviewer)\n\n## Decisions\n- **The interviewer will contact the candidate soon with the hiring decision.** *(Context: The interview concluded with the interviewer stating they would follow up with the candidate.)*\n\n## Action Items\n\n## Open Questions\n\n",
+  "is_satisfactory": true,
+  "evaluation_feedback": "",
+  "evaluation_score": 9,
+  "revision_count": 1,
+  "execution_metadata": {},
+  "errors": []
+}
