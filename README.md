@@ -68,3 +68,16 @@ The project includes automated unit tests to verify the graph logic and schemas.
 ```bash
 PYTHONPATH=. uv run pytest
 ```
+
+---
+
+## 🗺️ Roadmap & Future Evolutions
+
+As we scale this project towards an enterprise-grade agent, the following features are planned for future iterations:
+
+- [ ] **Real-time Streaming UX**: Update Streamlit to stream LangGraph node events (e.g., "Extracting...", "Evaluating...") directly to the UI instead of a static spinner.
+- [ ] **Interactive Q&A Chat**: Add a conversational interface allowing users to ask specific questions about the meeting after the report is generated.
+- [ ] **Cross-Meeting Intelligence (RAG)**: Implement a Vector Database (like Chroma or Pinecone) to persist meetings, enabling the agent to answer questions across historical data (e.g., "What were the marketing budget decisions over the last 3 meetings?").
+- [ ] **External Integrations**: Automatically sync extracted *Action Items* to task management tools like Jira, Notion, or Trello via webhooks.
+- [ ] **Map-Reduce for Massive Contexts**: Implement chunking and iterative parallel extraction to handle 4+ hour meetings without hitting context window degradation (Lost in the Middle).
+- [ ] **Speaker Diarization**: Integrate AssemblyAI or Deepgram to accurately identify distinct speakers (Speaker A, Speaker B) rather than relying solely on the LLM's context heuristics.
