@@ -50,7 +50,8 @@ The application is orchestrated using **LangGraph**, ensuring a robust state-mac
    *Variables:*
    - `OPENAI_API_KEY` (required): LLM extraction and evaluation, and Whisper speech-to-text.
    - `OPENAI_MODEL` (optional): chat model for extraction and evaluation. Default `gpt-4o-mini`.
-   - `LANGCHAIN_TRACING_V2` & `LANGCHAIN_API_KEY` (optional): LangSmith observability.
+   - `TEMPERATURE` (optional): sampling temperature. Default `0.0`.
+   - `LANGCHAIN_TRACING_V2`, `LANGCHAIN_API_KEY` & `LANGCHAIN_PROJECT` (optional): LangSmith observability.
 
 ### Running the App
 
