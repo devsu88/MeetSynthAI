@@ -1,6 +1,5 @@
-import pytest
 from src.graph.state import MeetingState
-from src.models.schema import Participant, Decision, ActionItem, OpenQuestion, MeetingSummary
+from src.models.schema import Participant, Decision, ActionItem, MeetingSummary
 
 def test_meeting_state_initialization():
     state = MeetingState(

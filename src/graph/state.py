@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional, Any, Dict, List
+from typing import TypedDict, Any, Dict, List
 
 class MeetingState(TypedDict):
     run_id: str

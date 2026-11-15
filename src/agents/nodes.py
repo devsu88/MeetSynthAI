@@ -1,15 +1,12 @@
 import os
-import json
 import logging
-from typing import cast
 from ..graph.state import MeetingState
 from ..services.whisper_service import WhisperService
 from ..llm.openai_provider import OpenAIProvider
 from ..models.schema import (
-    MeetingSummary, Participant, Decision, ActionItem, OpenQuestion, MeetingReport, ReportEvaluation
+    MeetingReport, ReportEvaluation
 )
 from langchain_core.prompts import PromptTemplate
-from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - [%(levelname)s] - %(name)s - %(message)s")

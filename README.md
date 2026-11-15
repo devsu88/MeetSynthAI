@@ -1,14 +1,14 @@
 # 🎙️ MeetSynthAI - Meeting Intelligence Agent
 
-An autonomous, production-grade AI Agent built with **LangGraph** and **Streamlit** that transforms raw meeting audio or text transcripts into structured, highly accurate markdown reports.
+An AI agent built with **LangGraph** and **Streamlit** that transforms raw meeting audio or text transcripts into structured, highly accurate markdown reports.
 
 ## ✨ Features
 
-- **Fast & Efficient Extraction**: Uses OpenAI's `with_structured_output` to extract summaries, participants, decisions, action items, and open questions in a single LLM pass, drastically reducing latency and token costs.
+- **Fast & Efficient Extraction**: Uses LangChain's `with_structured_output` (Pydantic schema) to extract summaries, participants, decisions, action items, and open questions in a single LLM pass, drastically reducing latency and token costs.
 - **Self-Reflection Loop**: Features an autonomous "Self-Healing" Evaluation Node. The agent reviews its own generated report against the original transcript. If hallucinations or omissions are detected, it automatically loops back to correct its mistakes before presenting the final result.
-- **Audio Support**: Seamlessly integrates with the OpenAI Whisper API to handle `.mp3`, `.wav`, and `.m4a` files without requiring heavy local GPU setups.
+- **Audio Support**: Transcribes `.mp3`, `.wav` and `.m4a` files with the OpenAI Whisper API, so no local GPU is needed.
 - **Tracing & Debugging**: Native integration with LangSmith for deep observability and execution logging.
-- **Modern UI**: A clean, intuitive web interface built with Streamlit.
+- **Simple UI**: A Streamlit web interface to upload a file and download the report.
 
 ## 🏗️ Architecture
 
@@ -26,14 +26,14 @@ The application is orchestrated using **LangGraph**, ensuring a robust state-mac
 
 ### Prerequisites
 
-- Python 3.10+
+- Python 3.12+
 - [uv](https://github.com/astral-sh/uv) (Extremely fast Python package installer and resolver)
 
 ### Installation
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/MeetSynthAI.git
+   git clone https://github.com/devsu88/MeetSynthAI.git
    cd MeetSynthAI
    ```
 
@@ -47,9 +47,10 @@ The application is orchestrated using **LangGraph**, ensuring a robust state-mac
    ```bash
    cp .env.example .env
    ```
-   *Required variables:*
-   - `OPENAI_API_KEY`: For LLM extraction and Whisper STT.
-   - `LANGCHAIN_TRACING_V2` & `LANGCHAIN_API_KEY`: For LangSmith observability.
+   *Variables:*
+   - `OPENAI_API_KEY` (required): LLM extraction and evaluation, and Whisper speech-to-text.
+   - `OPENAI_MODEL` (optional): chat model for extraction and evaluation. Default `gpt-4o-mini`.
+   - `LANGCHAIN_TRACING_V2` & `LANGCHAIN_API_KEY` (optional): LangSmith observability.
 
 ### Running the App
 
@@ -61,13 +62,35 @@ uv run streamlit run src/ui/app.py
 
 Upload a transcript or audio file, and the agent will automatically process the meeting and allow you to download the finalized Markdown report!
 
+Try it with the included transcript: `samples/transcript.txt`.
+
+## Example output
+
+A report produced by the agent (from a job-interview recording) is in [`docs/example-report.md`](docs/example-report.md):
+executive summary, key discussion points, participants, decisions, action items and open questions.
+
+## Key decisions
+
+- **One extraction call, not a chain of them.** A single structured-output pass fills the whole report schema, which keeps latency and token cost low.
+- **The agent checks its own work.** A second LLM call compares the report with the transcript and returns a score and feedback. On failure the graph loops back to extraction with that feedback, at most twice, so a bad report cannot loop forever.
+- **Routing is plain code.** The graph's decisions (audio or text, stop on error, retry or finish) are small pure functions, tested without any LLM.
+
+## Limitations
+
+- The self-evaluation is another LLM judging the report: it can miss errors, and it costs one extra call per pass.
+- Long meetings are sent in a single prompt, so very long transcripts can hit the model's context limit (see the roadmap).
+- No speaker diarization: speaker names come from the transcript text, not from the audio.
+- Whisper audio uploads are limited by the OpenAI API file-size limit.
+
 ## 🧪 Testing
 
-The project includes automated unit tests to verify the graph logic and schemas. Run them with:
+The project includes automated tests for the graph logic, the retry loop and the schemas. Run them with:
 
 ```bash
-PYTHONPATH=. uv run pytest
+uv run pytest
 ```
+
+The tests replace the LLM with a scripted fake, so they need no API key. They cover the routing functions, the Markdown generator, input validation, and the full graph including the retry-with-feedback loop. CI runs lint and tests on every push.
 
 ---
 
