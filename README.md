@@ -66,8 +66,9 @@ Try it with the included transcript: `samples/transcript.txt`.
 
 ## Example output
 
-A report produced by the agent (from a job-interview recording) is in [`docs/example-report.md`](docs/example-report.md):
-executive summary, key discussion points, participants, decisions, action items and open questions.
+The report generated from `samples/transcript.txt` (a county commission meeting) is in [`docs/example-report.md`](docs/example-report.md):
+executive summary, key discussion points, participants, decisions, action items and open questions. The agent's own
+evaluation scored it 9/10 on the first pass, so no retry was needed.
 
 ## Key decisions
 
